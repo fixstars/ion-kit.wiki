@@ -246,9 +246,8 @@ Nodeの作成は`Builder::add`で行うが, その時に渡す引数の文字列
 
 以上のことを踏まえ, 今回作成したグラフを段階的にイメージ図で再度説明する.
 
-- グラフ概略図
+![グラフ概略図](https://user-images.githubusercontent.com/273996/113932300-4dc52e00-97a8-11eb-8a83-4bdb7f44333b.png)
 
-![image](uploads/9855a209d1e47f732cde1bbdb90c2a5c/image.png)
 
 ### 実行
 
