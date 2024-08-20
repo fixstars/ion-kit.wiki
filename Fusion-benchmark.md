@@ -1,6 +1,6 @@
 ## Overview
-We illustrate here how much filter-fusion improves the end-to-end performance of the pipeline.
-Fusion is the functionality to eliminate the loop over the image of a sequence of filter applications.
+We will illustrate how much filter-fusion improves the end-to-end performance of the pipeline.
+Fusion is the functionality to eliminate the loop over the image of a sequence of filter applications while keeping the filter modular and composable.
 
 Before fusion: `|A| -> |B| -> |C|`
 ```
@@ -22,9 +22,14 @@ for y in 0..640:
   // A+B+C
 ```
 ## Results
+| Target            | Fusion | Execution Time (us) |
+|-------------------|--------|---------------------|
+| CPU (i7-13700K)   | No     | 3707.19             |
+| CPU (i7-13700K)   | Yes    | 276.088             |
+| GPU (RTX 4060 Ti) | No     | 14.5658             |
+| GPU (RTX 4060 Ti) | Yes    | 1.4592              |
 
-
-## Benchmark code
+## Source code
 
 ```
 #include "ion/ion.h"
@@ -101,7 +106,7 @@ void run_experiments(const Target& target, bool control_fuse_) {
 
     auto e = std::chrono::high_resolution_clock::now();
     std::chrono::duration<double, std::micro> elapsed = e - s;
-    std::cout << "## Experiment #" << ex_cnt++ << std::endl;
+    std::cout << "## Experiment #" << ex_cnt++ << ":" << target.to_string() << std::endl;
     std::cout << "Executgion:"  << elapsed.count() / num_try << " us" << std::endl;
     std::cout << "Loop nest:";
     b.print_loop_nest();
